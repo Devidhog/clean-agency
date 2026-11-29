@@ -658,3 +658,32 @@ Object.assign(I18N.ru, {
 Object.assign(I18N.en, { 'statement.text':'Every surface polished, every detail considered — flawless results you can feel.' });
 Object.assign(I18N.el, { 'statement.text':'Κάθε επιφάνεια γυαλισμένη, κάθε λεπτομέρεια μελετημένη — άψογο αποτέλεσμα που το νιώθετε.' });
 Object.assign(I18N.ru, { 'statement.text':'Каждая поверхность — до блеска, каждая деталь — продумана. Безупречный результат, который чувствуется.' });
+
+/* Services cards v3 */
+Object.assign(I18N.en, {
+    'svc.title':'Choose your cleaning.',
+    'svc.lead':'Fixed prices, professional products and equipment included. You pay only after the job is done.',
+    'svc.b.sizes':'Studio to 4 bedrooms',
+    'svc.b.uph':'Sofas, mattresses, armchairs, chairs',
+    'svc.b.kit':'Products & equipment included',
+    'svc.b.pay':'Pay after the job',
+    'svc.btn':'Book this service'
+});
+Object.assign(I18N.el, {
+    'svc.title':'Επιλέξτε τον καθαρισμό σας.',
+    'svc.lead':'Σταθερές τιμές, επαγγελματικά προϊόντα και εξοπλισμός περιλαμβάνονται. Πληρώνετε μόνο αφού ολοκληρωθεί η δουλειά.',
+    'svc.b.sizes':'Από studio έως 4 υπνοδωμάτια',
+    'svc.b.uph':'Καναπέδες, στρώματα, πολυθρόνες, καρέκλες',
+    'svc.b.kit':'Προϊόντα & εξοπλισμός περιλαμβάνονται',
+    'svc.b.pay':'Πληρωμή μετά τη δουλειά',
+    'svc.btn':'Κράτηση'
+});
+Object.assign(I18N.ru, {
+    'svc.title':'Выберите уборку.',
+    'svc.lead':'Фиксированные цены, профессиональные средства и оборудование включены. Оплата — только после работы.',
+    'svc.b.sizes':'От студии до 4 спален',
+    'svc.b.uph':'Диваны, матрасы, кресла, стулья',
+    'svc.b.kit':'Средства и оборудование включены',
+    'svc.b.pay':'Оплата после уборки',
+    'svc.btn':'Заказать'
+});

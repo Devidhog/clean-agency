@@ -88,7 +88,7 @@
 
     // Magnetic primary buttons (desktop only)
     if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-        document.querySelectorAll('.magnetic, .hero-badge').forEach(el => {
+        document.querySelectorAll('.magnetic').forEach(el => {
             el.addEventListener('mousemove', e => {
                 const r = el.getBoundingClientRect();
                 const x = (e.clientX - r.left - r.width / 2) * 0.25;

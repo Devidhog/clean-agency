@@ -654,3 +654,7 @@ Object.assign(I18N.ru, {
     'cta.title':'Готовы к идеальной чистоте?',
     'cta.text':'Заявка за 60 секунд. Подтвердим по телефону в течение 30 минут.'
 });
+
+Object.assign(I18N.en, { 'statement.text':'Every surface polished, every detail considered — flawless results you can feel.' });
+Object.assign(I18N.el, { 'statement.text':'Κάθε επιφάνεια γυαλισμένη, κάθε λεπτομέρεια μελετημένη — άψογο αποτέλεσμα που το νιώθετε.' });
+Object.assign(I18N.ru, { 'statement.text':'Каждая поверхность — до блеска, каждая деталь — продумана. Безупречный результат, который чувствуется.' });

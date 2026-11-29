@@ -79,14 +79,13 @@ html[lang="ru"] .hero h1,html[lang="el"] .hero h1{font-size:clamp(40px,5.4vw,88p
 @keyframes dotFill{to{transform:scaleX(1)}}
 
 /* ---------- TRUST MARQUEE ---------- */
-.trust{background:var(--ink-2);color:var(--ink-fg);border-top:1px solid rgba(242,238,230,.06);overflow:hidden}
-.trust-track{display:flex;width:max-content;animation:marquee 42s linear infinite}
-.trust:hover .trust-track{animation-play-state:paused}
+.trust{background:var(--ink-2);color:var(--ink-fg);border-top:1px solid rgba(242,238,230,.06);overflow:hidden;contain:layout paint;user-select:none;-webkit-user-select:none}
+.trust-track{display:flex;width:max-content;animation:marquee 48s linear infinite;will-change:transform;backface-visibility:hidden;pointer-events:none}
 .trust-row{display:flex;align-items:center;gap:36px;padding:22px 18px;white-space:nowrap}
 .trust-row span{font-family:var(--serif);font-weight:300;font-style:italic;font-size:20px;letter-spacing:.005em}
 .trust-row span::first-letter{text-transform:uppercase}
 .trust-row i{font-style:normal;color:var(--brass);font-size:12px}
-@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ---------- SECTIONS ---------- */
 .section{padding:140px 0}
@@ -289,4 +288,93 @@ html[lang="ru"] .hero h1,html[lang="el"] .hero h1{font-size:clamp(40px,5.4vw,88p
     .cta-band{padding:110px 0}
     .foot-inner{grid-template-columns:1fr}
     .foot-bottom{flex-direction:column;gap:6px;margin-top:56px}
+}
+
+/* ===== Signature details (v2) ===== */
+.hero-copy,.hero-media .hero-meta,.hero-badge{z-index:3}
+
+/* rotating badge on the seam between copy and photo */
+.hero-badge{
+    position:absolute;left:calc(51.92% - 74px);top:50%;width:148px;height:148px;margin-top:-74px;
+    display:grid;place-items:center;text-decoration:none;color:var(--ink-fg);
+    border-radius:50%;background:rgba(16,15,13,.55);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid rgba(212,188,144,.35);
+    transition:transform .7s var(--ease),background .5s var(--ease),translate .6s var(--ease);
+    opacity:0;animation:badgeIn 1.6s var(--ease) 1s both;
+}
+.hero-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.hero-badge text{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.2em;fill:var(--brass-2)}
+.hero-badge-core{font-size:20px;color:var(--brass-2);transition:transform .7s var(--ease)}
+.hero-badge:hover{transform:scale(1.06);background:var(--brass)}
+.hero-badge:hover text{fill:var(--ink)}
+.hero-badge:hover .hero-badge-core{color:var(--ink);transform:rotate(180deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* statement with word-by-word reveal */
+.statement{padding:150px 0 130px;background:var(--ivory)}
+.statement-text{
+    font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.2vw,62px);line-height:1.18;letter-spacing:-.015em;
+    margin:0;max-width:22ch;
+}
+.statement-text .w{color:rgba(16,15,13,.14);transition:color .5s ease}
+.statement-text .w.on{color:var(--text)}
+.statement-text .w.on.acc{color:var(--brass-deep);font-style:italic}
+.statement-sign{display:flex;align-items:center;gap:18px;margin-top:48px}
+.statement-sign .line{width:64px;height:1px;background:var(--brass)}
+.statement-sign .eyebrow{color:var(--muted);text-transform:none;letter-spacing:.08em;font-family:var(--serif);font-size:18px;font-weight:400}
+
+/* service cards: photo reveal instead of flat fill */
+.svc-img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+    opacity:0;transform:scale(1.12);transition:opacity .8s var(--ease),transform 1.4s var(--ease);
+}
+.svc-card::before{background:linear-gradient(180deg,rgba(16,15,13,.55),rgba(16,15,13,.92));transform:none;opacity:0;transition:opacity .8s var(--ease)}
+.svc-card:hover::before{opacity:1}
+.svc-card:hover .svc-img{opacity:1;transform:scale(1)}
+.svc-card{background:var(--card)}
+
+/* giant footer wordmark */
+.foot-mark{
+    font-family:var(--serif);font-weight:300;letter-spacing:-.045em;line-height:.8;white-space:nowrap;
+    font-size:clamp(64px,15.4vw,236px);text-align:center;margin:96px 0 0;
+    background:linear-gradient(180deg,rgba(242,238,230,.16),rgba(242,238,230,.02));
+    -webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;
+}
+.foot-mark .logo-dot{-webkit-text-fill-color:var(--brass);color:var(--brass)}
+.footer .foot-bottom{margin-top:24px}
+
+/* image edge glint on the why photo */
+.why-media{position:relative}
+.why-media::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);
+    transform:translateX(-120%);
+}
+.why-media.in::after{animation:glint 2.6s var(--ease) .6s forwards}
+@keyframes glint{to{transform:translateX(120%)}}
+
+@media (max-width:960px){
+    .hero-badge{left:auto;right:24px;top:110px;margin-top:0;width:112px;height:112px}
+    .hero-badge text{font-size:13px}
+    .statement{padding:100px 0 90px}
+}
+@media (max-width:560px){
+    .hero-badge{display:none}
+    .statement{padding:80px 0 70px}
+    .foot-mark{margin-top:64px}
+}
+@keyframes badgeIn{from{opacity:0}to{opacity:1}}
+.statement .container{display:flex;flex-direction:column;align-items:flex-end}
+.statement-text{max-width:23ch}
+.statement-sign{align-self:flex-end;width:min(100%,23ch*1em)}
+.statement + .services{padding-top:40px}
+.foot-mark{line-height:1;padding-bottom:.08em}
+@media (max-width:960px){.statement .container{align-items:flex-start}}
+@media (max-width:960px){.statement-sign{align-self:flex-start}}
+@media (hover:none) and (max-width:960px){
+    .svc-img{position:relative;inset:auto;z-index:0;opacity:1;transform:none;height:190px;width:calc(100% + 48px);max-width:none;margin:-30px -24px 22px}
+    .svc-card:hover::before{opacity:0}
+    .svc-card:hover{color:var(--text)}
+    .svc-card:hover p{color:var(--muted)}
 }

@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body class="home">
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
     <div class="nav-inner container">
@@ -47,7 +48,7 @@
 </div>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero grain">
     <div class="hero-media hero-slider" id="heroSlider">
         <img class="hero-slide active" data-idx="0" alt="clean.agency cleaner arranging cushions in a living room" fetchpriority="high"/>
         <img class="hero-slide" data-idx="1" alt="Wiping a marble kitchen counter with professional products" loading="lazy"/>
@@ -65,6 +66,14 @@
         </div>
     </div>
 
+    <a href="/book" class="hero-badge" aria-label="Book a cleaning">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+                <defs><path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+                <text textLength="486" lengthAdjust="spacing"><textPath href="#badgeCircle" textLength="486" lengthAdjust="spacing">PREMIUM CLEANING · CYPRUS · BOOK NOW · </textPath></text>
+            </svg>
+            <span class="hero-badge-core">✦</span>
+        </a>
+
     <div class="hero-copy">
         <p class="eyebrow hero-in" style="--d:.1s" data-i18n="footer.address">Larnaca · Limassol · Nicosia</p>
         <h1 class="display hero-in" style="--d:.25s">
@@ -73,7 +82,7 @@
         </h1>
         <p class="hero-lead hero-in" style="--d:.45s" data-i18n="hero.lead">Vetted local cleaners, transparent pricing, and a no-fuss booking flow.</p>
         <div class="hero-ctas hero-in" style="--d:.6s">
-            <a href="/book" class="btn btn-brass" data-i18n="hero.cta1">Book a cleaning</a>
+            <a href="/book" class="btn btn-brass magnetic" data-i18n="hero.cta1">Book a cleaning</a>
             <a href="#pricing" class="btn btn-line-light" data-i18n="hero.cta2">See pricing</a>
         </div>
         <ul class="hero-facts hero-in" style="--d:.75s">
@@ -104,34 +113,47 @@
     </div>
 </section>
 
+<!-- STATEMENT -->
+<section class="statement">
+    <div class="container">
+        <p class="statement-text" id="statementText" data-i18n="statement.text">Every surface polished, every detail considered — flawless results you can feel.</p>
+        <div class="statement-sign"><span class="line"></span><span class="eyebrow">clean<span class="logo-dot">.</span>agency</span></div>
+    </div>
+</section>
+
 <!-- SERVICES -->
 <section class="section services" id="services">
     <div class="container">
         <div class="section-head reveal">
+            <p class="eyebrow-num reveal">(01)</p>
             <p class="eyebrow" data-i18n="svc.eyebrow">Services</p>
             <h2 class="display-sm" data-i18n="svc.title">Four ways to a flawless home.</h2>
         </div>
 
         <div class="svc-grid">
             <a class="svc-card reveal" href="/book?service=standard" style="--d:0s">
+                <img class="svc-img" src="assets/images/hero/hero-1.webp" alt="" loading="lazy">
                 <span class="svc-num">01</span>
                 <h3 data-i18n="service.standard.n">Standard cleaning</h3>
                 <p data-i18n="svc.standard.d">Regular care for kitchens, bathrooms, bedrooms and living spaces.</p>
                 <div class="svc-foot"><span><small data-i18n="price.from">from</small> €40</span><span class="arrow">→</span></div>
             </a>
             <a class="svc-card reveal" href="/book?service=deep-cleaning" style="--d:.08s">
+                <img class="svc-img" src="assets/images/hero/hero-4.webp" alt="" loading="lazy">
                 <span class="svc-num">02</span>
                 <h3 data-i18n="service.deep-cleaning.n">Deep cleaning</h3>
                 <p data-i18n="svc.deep.d">A top-to-bottom clean of every surface, corner and fixture.</p>
                 <div class="svc-foot"><span><small data-i18n="price.from">from</small> €100</span><span class="arrow">→</span></div>
             </a>
             <a class="svc-card reveal" href="/book?service=renovation" style="--d:.16s">
+                <img class="svc-img" src="assets/images/hero/hero-2.webp" alt="" loading="lazy">
                 <span class="svc-num">03</span>
                 <h3 data-i18n="service.renovation.n">After renovation</h3>
                 <p data-i18n="svc.renovation.d">Dust, residue and debris removed after building or renovation works.</p>
                 <div class="svc-foot"><span><small data-i18n="price.from">from</small> €160</span><span class="arrow">→</span></div>
             </a>
             <a class="svc-card reveal" href="/book?service=upholstery" style="--d:.24s">
+                <img class="svc-img" src="assets/images/hero/hero-3.webp" alt="" loading="lazy">
                 <span class="svc-num">04</span>
                 <h3 data-i18n="service.upholstery.n">Upholstery cleaning</h3>
                 <p data-i18n="svc.upholstery.d">Professional cleaning for sofas, mattresses, armchairs and chairs.</p>
@@ -148,6 +170,7 @@
             <img src="assets/images/hero/hero-2.webp" alt="Professional-grade cleaning products on marble" loading="lazy"/>
         </figure>
         <div class="why-copy">
+            <p class="eyebrow-num reveal">(02)</p>
             <p class="eyebrow reveal" data-i18n="why.eyebrow">Why clean.agency</p>
             <h2 class="display-sm reveal" data-i18n="why.title">Cleanliness as a premium standard.</h2>
             <div class="why-list">
@@ -176,6 +199,7 @@
 <section class="section pricing" id="pricing">
     <div class="container narrow">
         <div class="section-head center reveal">
+            <p class="eyebrow-num reveal">(03)</p>
             <p class="eyebrow" data-i18n="services.eyebrow">Pricing</p>
             <h2 class="display-sm" data-i18n="services.title">Transparent pricing, no surprises.</h2>
             <p class="section-sub" data-i18n="services.subtitle">Pick your service. See the price. Book in 60 seconds.</p>
@@ -189,9 +213,10 @@
 </section>
 
 <!-- HOW -->
-<section class="section how" id="how">
+<section class="section how grain" id="how">
     <div class="container">
         <div class="section-head reveal">
+            <p class="eyebrow-num reveal">(04)</p>
             <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
             <h2 class="display-sm" data-i18n="how.title">Booked in 60 seconds.</h2>
         </div>
@@ -208,6 +233,7 @@
 <section class="section areas">
     <div class="container areas-grid">
         <div class="reveal">
+            <p class="eyebrow-num reveal">(05)</p>
             <p class="eyebrow" data-i18n="areas.eyebrow">Where we work</p>
             <h2 class="display-sm" data-i18n="areas.title">Across Cyprus.</h2>
             <p class="section-sub" data-i18n="cities.note">Other areas of Cyprus — by arrangement</p>
@@ -224,6 +250,7 @@
 <section class="section faq" id="faq">
     <div class="container narrow">
         <div class="section-head center reveal">
+            <p class="eyebrow-num reveal">(06)</p>
             <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
             <h2 class="display-sm" data-i18n="faq.title">Good to know.</h2>
         </div>
@@ -238,7 +265,7 @@
 </section>
 
 <!-- CTA -->
-<section class="cta-band">
+<section class="cta-band grain">
     <img src="assets/images/hero/hero-3.webp" alt="" class="cta-bg" loading="lazy"/>
     <div class="container cta-inner reveal">
         <p class="eyebrow" data-i18n="cta.eyebrow">clean.agency</p>
@@ -248,7 +275,7 @@
     </div>
 </section>
 
-<footer class="footer">
+<footer class="footer grain">
     <div class="container foot-inner">
         <div class="foot-brand">
             <a href="/" class="logo">clean<span class="logo-dot">.</span>agency</a>
@@ -275,6 +302,7 @@
             <span data-i18n="footer.address">Larnaca, Limassol, Nicosia</span>
         </div>
     </div>
+    <div class="foot-mark" aria-hidden="true">clean<span class="logo-dot">.</span>agency</div>
     <div class="container foot-bottom">
         <span>© 2026 clean.agency</span>
         <span data-i18n="footer.rights">All rights reserved.</span>

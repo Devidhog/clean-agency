@@ -310,16 +310,14 @@ if (
                     </div>
 
                     <div class="price-val">
-                        €${item.p}
+                        <span class="cur">€</span>${item.p}
                     </div>
 
                     <a
                         class="book-row-btn"
                         href="/book?service=upholstery&item=${item.id}"
                     >
-                        ${translate(
-                            'services.book'
-                        )} →
+                        <span class="brb-t">${translate('services.book')}</span><span class="brb-a">→</span>
                     </a>
 
                 </div>
@@ -376,16 +374,14 @@ if (
                     </div>
 
                     <div class="price-val">
-                        €${serviceBasePrices[size]}
+                        <span class="cur">€</span>${serviceBasePrices[size]}
                     </div>
 
                     <a
                         class="book-row-btn"
                         href="/book?service=${activePricingService}&size=${size}"
                     >
-                        ${translate(
-                            'services.book'
-                        )} →
+                        <span class="brb-t">${translate('services.book')}</span><span class="brb-a">→</span>
                     </a>
 
                 </div>
@@ -415,7 +411,7 @@ if (
                     </span>
 
                     <span class="ep">
-                        €${serviceSizeExtras.balcony}
+                        <span class="cur">€</span>${serviceSizeExtras.balcony}
                     </span>
 
                 </div>
@@ -429,7 +425,7 @@ if (
                     </span>
 
                     <span class="ep">
-                        €${serviceSizeExtras.extraBathroom}
+                        <span class="cur">€</span>${serviceSizeExtras.extraBathroom}
                     </span>
 
                 </div>
@@ -462,11 +458,8 @@ if (
                     </span>
 
                     <span class="ep">
-                        €${windowCleaningPrices.window}
-                        /
-                        ${translate(
-                            'price.each'
-                        )}
+                        <span class="cur">€</span>${windowCleaningPrices.window}
+                        <small class="per">/ ${translate('price.each')}</small>
                     </span>
 
                 </div>
@@ -480,11 +473,8 @@ if (
                     </span>
 
                     <span class="ep">
-                        €${windowCleaningPrices.balconyDoor}
-                        /
-                        ${translate(
-                            'price.each'
-                        )}
+                        <span class="cur">€</span>${windowCleaningPrices.balconyDoor}
+                        <small class="per">/ ${translate('price.each')}</small>
                     </span>
 
                 </div>
@@ -521,7 +511,7 @@ if (
                         </span>
 
                         <span class="ep">
-                            €${extra.p}
+                            <span class="cur">€</span>${extra.p}
                         </span>
 
                     </div>

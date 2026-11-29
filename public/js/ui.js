@@ -99,6 +99,47 @@
         });
     }
 
+    // Mobile: floating "Book" button on the landing page (after the hero, hidden near the final CTA)
+    const mcta = document.getElementById('mcta');
+    const hero = document.querySelector('.hero');
+    const endZone = document.querySelector('.cta-band');
+    function updateMcta() {
+        if (!mcta || !hero) return;
+        const pastHero = hero.getBoundingClientRect().bottom < 80;
+        const nearEnd = endZone && endZone.getBoundingClientRect().top < window.innerHeight;
+        mcta.classList.toggle('show', pastHero && !nearEnd && !document.body.classList.contains('menu-open'));
+    }
+
+    // Mobile: sticky total on the booking page
+    const mbar = document.getElementById('mbar');
+    const summary = document.getElementById('priceSummary');
+    const mbarTotal = document.getElementById('mbarTotal');
+    function syncTotal() {
+        if (!summary || !mbarTotal) return;
+        const t = summary.querySelector('.price-line.total span:last-child');
+        if (t) mbarTotal.textContent = t.textContent.trim();
+    }
+    function updateMbar() {
+        if (!mbar || !summary) return;
+        const form = document.getElementById('bookForm');
+        const success = document.getElementById('successScreen');
+        const formTop = form ? form.getBoundingClientRect().top : 0;
+        const sumTop = summary.getBoundingClientRect().top;
+        const show = formTop < window.innerHeight * 0.5
+            && sumTop > window.innerHeight - 40
+            && !(success && success.classList.contains('visible'));
+        mbar.classList.toggle('show', show);
+    }
+    if (summary) {
+        new MutationObserver(syncTotal).observe(summary, { childList: true, subtree: true, characterData: true });
+        syncTotal();
+        const btn = document.getElementById('mbarBtn');
+        if (btn) btn.addEventListener('click', () => summary.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    }
+    window.addEventListener('scroll', () => { updateMcta(); updateMbar(); }, { passive: true });
+    window.addEventListener('resize', () => { updateMcta(); updateMbar(); });
+    updateMcta(); updateMbar();
+
     // Only one FAQ item open at a time
     document.querySelectorAll('.faq-list details').forEach(d => {
         d.addEventListener('toggle', () => {

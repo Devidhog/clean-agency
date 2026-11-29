@@ -355,9 +355,7 @@ if (
                     )}
                 </div>
 
-                <div class="price-val">
-                    €
-                </div>
+                <div class="price-val">${translate('pricing.price')}</div>
 
             </div>
 

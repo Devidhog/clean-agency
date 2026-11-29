@@ -241,12 +241,16 @@ function renderServiceSelection() {
                 }"
                 data-service="${service.id}"
             >
-                ${service.emoji}
-                ${translate(
+                <span class="opt-name">${translate(
                     'service.' +
                     service.id +
                     '.n'
-                )}
+                )}</span>
+                <span class="opt-price">${translate('price.from')} €${
+                    service.id === 'upholstery'
+                        ? Math.min(...UPHOLSTERY_CLEANING_PRICES.map(item => item.price))
+                        : SERVICE_BASE_PRICES[service.id].studio
+                }</span>
             </div>
 
         `
@@ -339,10 +343,11 @@ function renderPropertySizeSelection() {
                 }"
                 data-size="${propertySize}"
             >
-                ${translate(
+                <span class="opt-name">${translate(
                     'size.' +
                     propertySize
-                )}
+                )}</span>
+                <span class="opt-price">€${SERVICE_BASE_PRICES[selectedService][propertySize]}</span>
             </div>
 
         `
@@ -450,27 +455,18 @@ function renderExtraOptions() {
             UPHOLSTERY_CLEANING_PRICES.map(
                 upholsteryItem => `
 
-                <div class="extra-form-item">
+                <div class="extra-form-item ${
+                    (selectedUpholsteryItems[upholsteryItem.id] || 0) > 0 ? 'active' : ''
+                }">
 
                     <div class="left">
 
-                        <span>
-                            ${translate(
-                                'upholstery.' +
-                                upholsteryItem.id
-                            )}
-                        </span>
+                        <span class="xn">${translate(
+                            'upholstery.' +
+                            upholsteryItem.id
+                        )}</span>
 
-                        <span
-                            style="
-                                color:var(--primary-dark-soft);
-                                font-size:11px;
-                                margin-left:4px
-                            "
-                        >
-                            ${translate('price.from')}
-                            €${upholsteryItem.price}
-                        </span>
+                        <span class="xp">${translate('price.from')} €${upholsteryItem.price}</span>
 
                     </div>
 
@@ -502,6 +498,7 @@ function renderExtraOptions() {
     const extraOptions = [
 
         {
+            group: 'rooms',
             id: 'balcony',
             label: translate('extra.balcony'),
             price: serviceExtraPrices.balcony
@@ -517,12 +514,16 @@ function renderExtraOptions() {
         },
 
         {
+            group: 'windows',
+            each: true,
             id: 'window',
             label: translate('extra.window'),
             price: windowCleaningPrices.window
         },
 
         {
+            group: 'windows',
+            each: true,
             id: 'balconyDoor',
             label: translate(
                 'extra.balcony-door'
@@ -533,6 +534,7 @@ function renderExtraOptions() {
 
         ...HOUSEHOLD_EXTRA_PRICES.map(
             householdExtra => ({
+                group: 'kitchen',
                 id: householdExtra.id,
                 label: translate(
                     'extra.' +
@@ -548,25 +550,25 @@ function renderExtraOptions() {
         'extrasGrid'
     ).innerHTML =
         extraOptions.map(
-            extraOption => `
+            (extraOption, index) => `
 
-            <div class="extra-form-item">
+            ${
+                extraOption.group && (index === 0 || extraOptions[index - 1].group !== extraOption.group)
+                    ? `<div class="xg-title">${translate('book.grp.' + extraOption.group)}</div>`
+                    : ''
+            }
+
+            <div class="extra-form-item ${
+                (selectedExtras[extraOption.id] || 0) > 0 ? 'active' : ''
+            }">
 
                 <div class="left">
 
-                    <span>
-                        ${extraOption.label}
-                    </span>
+                    <span class="xn">${extraOption.label}</span>
 
-                    <span
-                        style="
-                            color:var(--primary-dark-soft);
-                            font-size:11px;
-                            margin-left:4px
-                        "
-                    >
-                        €${extraOption.price}
-                    </span>
+                    <span class="xp">+€${extraOption.price}${
+                        extraOption.each ? ' ' + translate('book.perItem') : ''
+                    }</span>
 
                 </div>
 

@@ -45,8 +45,8 @@
         <div class="field" id="uphField" style="display:none"><label data-i18n="book.uphLabel">Items to clean</label><div class="extras-form-grid" id="uphGrid"></div></div>
         <div class="field" id="extrasField"><label data-i18n="book.extrasLabel">Add-ons</label><div class="extras-form-grid" id="extrasGrid"></div></div>
         <div class="field-row">
-            <div class="field"><label data-i18n="book.nameLabel">Full name</label><input type="text" id="fName" required placeholder="Maria Constantinou"/></div>
-            <div class="field"><label data-i18n="book.phoneLabel">Phone number</label><input type="tel" id="fPhone" required placeholder="+357 99 123 456"/></div>
+            <div class="field"><label data-i18n="book.nameLabel">Full name</label><input type="text" id="fName" required placeholder="Maria Constantinou" autocomplete="name"/></div>
+            <div class="field"><label data-i18n="book.phoneLabel">Phone number</label><input type="tel" id="fPhone" required placeholder="+357 99 123 456" autocomplete="tel" inputmode="tel"/></div>
         </div>
         <div class="field"><label data-i18n="book.addrLabel">Address</label><input type="text" id="fAddr" required data-i18n-placeholder="book.addrPlaceholder"/><div class="field-hint" data-i18n="book.addrHint">Street, building, apartment, city</div></div>
         <div class="field"><label data-i18n="book.mapLinkLabel">Google Maps link (optional)</label><input type="text" id="fMapLink" data-i18n-placeholder="book.mapLinkPlaceholder"/><div class="field-hint" data-i18n="book.mapLinkHint">Open Google Maps → find your place → Share → Copy link</div></div>
@@ -55,7 +55,7 @@
             <div class="field"><label data-i18n="book.timeLabel">Time slot</label><div class="time-grid" id="timeGrid"></div></div>
         </div>
         <div class="field"><label data-i18n="book.notesLabel">Notes (optional)</label><textarea id="fNotes" rows="2" placeholder="Pets, parking, special requests..."></textarea></div>
-        <div class="field"><label data-i18n="book.promoLabel">Promo code</label><div class="promo-row"><input type="text" id="fPromo" placeholder=""/><button type="button" onclick="applyPromoCode()" data-i18n="book.promoBtn">Apply</button></div><div class="promo-feedback" id="promoFeedback"></div></div>
+        <div class="field"><label data-i18n="book.promoLabel">Promo code</label><div class="promo-row"><input type="text" id="fPromo" placeholder="" data-i18n-placeholder="book.promoPlaceholder" autocapitalize="characters" autocomplete="off"/><button type="button" onclick="applyPromoCode()" data-i18n="book.promoBtn">Apply</button></div><div class="promo-feedback" id="promoFeedback"></div></div>
         <div class="price-summary" id="priceSummary"></div>
         <button type="submit" class="btn-submit" id="submitBtn" data-i18n="book.submit">Send booking request →</button>
     </form>
@@ -75,6 +75,11 @@
         <a href="/" class="success-btn" data-i18n="success.btn">Back to homepage</a>
     </div>
 </section>
+
+<div class="mbar" id="mbar" aria-hidden="true">
+    <div class="mbar-total"><span data-i18n="summary.total">Total</span><b id="mbarTotal">€0</b></div>
+    <button type="button" class="mbar-btn" id="mbarBtn"><span data-i18n="bar.next">Continue</span> ↓</button>
+</div>
 
 <div class="modal-overlay" id="modal">
     <div class="modal">

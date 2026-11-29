@@ -687,3 +687,38 @@ Object.assign(I18N.ru, {
     'svc.b.pay':'Оплата после уборки',
     'svc.btn':'Заказать'
 });
+
+/* UX pass (Nov 2026) */
+Object.assign(I18N.en, {
+    'pricing.price':'Price',
+    'book.extrasLabel':'Add-ons (optional)',
+    'book.grp.rooms':'Extra rooms',
+    'book.grp.windows':'Windows',
+    'book.grp.kitchen':'Kitchen & household',
+    'book.perItem':'each',
+    'book.promoPlaceholder':'Enter code',
+    'book.addrPlaceholder':'e.g. Makariou 12, apt 3, Larnaca',
+    'bar.next':'Continue'
+});
+Object.assign(I18N.el, {
+    'pricing.price':'Τιμή',
+    'book.extrasLabel':'Επιπλέον (προαιρετικά)',
+    'book.grp.rooms':'Επιπλέον χώροι',
+    'book.grp.windows':'Παράθυρα',
+    'book.grp.kitchen':'Κουζίνα & οικιακά',
+    'book.perItem':'το τεμάχιο',
+    'book.promoPlaceholder':'Εισάγετε κωδικό',
+    'book.addrPlaceholder':'π.χ. Μακαρίου 12, διαμ. 3, Λάρνακα',
+    'bar.next':'Συνέχεια'
+});
+Object.assign(I18N.ru, {
+    'pricing.price':'Цена',
+    'book.extrasLabel':'Дополнительно (по желанию)',
+    'book.grp.rooms':'Доп. помещения',
+    'book.grp.windows':'Окна',
+    'book.grp.kitchen':'Кухня и быт',
+    'book.perItem':'за шт.',
+    'book.promoPlaceholder':'Введите код',
+    'book.addrPlaceholder':'напр. Макариу 12, кв. 3, Ларнака',
+    'bar.next':'Далее'
+});

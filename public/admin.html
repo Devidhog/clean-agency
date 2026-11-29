@@ -6,29 +6,33 @@
     <title>Admin · clean.agency</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;0,500;1,300&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --mint-50:#ecfdf7;--mint-100:#d1f7e9;--mint-300:#6fdfb9;--mint-400:#3fc99c;
-            --mint-500:#1fae82;--mint-600:#14916b;--mint-700:#117559;--mint-800:#0e5a47;
-            --primary-dark:#0b1f1a;--primary-dark-soft:#2a3f3a;
-            --paper:#f8f9f5;--paper-warm:#f1f2e9;
-            --line:#d9dbcf;--red:#d63031;
-            --shadow:0 10px 30px -12px rgba(11,31,26,.18);
+            /* refreshed palette (Nov 2026) — same variable names used by admin.js */
+            --mint-50:#eef2ea;--mint-100:#e1e9dc;--mint-300:#b5c7ab;--mint-400:#8fae86;
+            --mint-500:#5e8a66;--mint-600:#4e7556;--mint-700:#8a7149;--mint-800:#3c5a42;
+            --primary-dark:#14120f;--primary-dark-soft:#6e675d;
+            --paper:#f4f1ea;--paper-warm:#ece7dd;
+            --line:#ddd6c8;--red:#a8442f;
+            --shadow:0 30px 60px -30px rgba(20,18,15,.28);
+            --brass:#b09466;--brass-2:#c8ae80;--card:#faf8f3;
+            --serif:'Noto Serif Display',Georgia,serif;
+            --ease:cubic-bezier(.22,1,.36,1);
         }
         *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
         html,body{margin:0;padding:0;font-family:'Manrope',-apple-system,sans-serif;background:var(--paper);color:var(--primary-dark);line-height:1.55}
 
         .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
         .login-card{background:white;border-radius:24px;padding:48px;max-width:420px;width:100%;box-shadow:var(--shadow);border:1px solid var(--line)}
-        .login-card .logo{font-family:'Fraunces',serif;font-weight:700;font-size:28px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:8px}
+        .login-card .logo{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:8px}
         .login-card .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--mint-500);box-shadow:0 0 0 4px rgba(31,174,130,.15)}
-        .login-card h1{font-family:'Fraunces',serif;font-weight:600;font-size:24px;text-align:center;margin:0 0 4px}
+        .login-card h1{font-family:var(--serif);font-weight:600;font-size:24px;text-align:center;margin:0 0 4px}
         .login-card .sub{text-align:center;color:var(--primary-dark-soft);font-size:14px;margin-bottom:32px}
         .login-card label{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary-dark-soft);margin-bottom:8px}
         .login-card input{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:var(--paper);margin-bottom:16px;transition:all .2s;-webkit-appearance:none}
         .login-card input:focus{outline:none;border-color:var(--mint-500);background:white}
-        .login-card button{width:100%;padding:16px;background:var(--primary-dark);color:white;border:none;border-radius:12px;font-family:'Fraunces',serif;font-weight:600;font-size:16px;cursor:pointer;transition:background .2s;min-height:52px}
+        .login-card button{width:100%;padding:16px;background:var(--primary-dark);color:white;border:none;border-radius:12px;font-family:var(--serif);font-weight:600;font-size:16px;cursor:pointer;transition:background .2s;min-height:52px}
         .login-card button:hover{background:var(--mint-700)}
         .login-card button:disabled{opacity:.5;cursor:not-allowed}
         .login-error{background:#ffe3dc;color:#a02b15;padding:12px;border-radius:10px;margin-bottom:16px;font-size:13px;display:none}
@@ -37,7 +41,7 @@
         .admin-wrap{display:none;min-height:100vh}
         .admin-wrap.visible{display:block}
         .admin-header{background:white;border-bottom:1px solid var(--line);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-        .admin-header .logo{font-family:'Fraunces',serif;font-weight:700;font-size:22px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+        .admin-header .logo{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
         .admin-header .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--mint-500);box-shadow:0 0 0 4px rgba(31,174,130,.15)}
         .admin-header .user{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--primary-dark-soft)}
         .admin-header .user-email{font-weight:600;color:var(--primary-dark)}
@@ -50,7 +54,7 @@
         .admin-tab:hover{color:var(--primary-dark)}
         .admin-tab.active{color:var(--primary-dark);border-bottom-color:var(--mint-500)}
         .admin-content{display:none}.admin-content.active{display:block}
-        .admin-content h2{font-family:'Fraunces',serif;font-size:32px;font-weight:600;margin:0 0 8px;letter-spacing:-.02em;display:flex;align-items:center;flex-wrap:wrap}
+        .admin-content h2{font-family:var(--serif);font-size:32px;font-weight:600;margin:0 0 8px;letter-spacing:-.02em;display:flex;align-items:center;flex-wrap:wrap}
         .admin-content>p{color:var(--primary-dark-soft);margin:0 0 24px}
 
         .live-indicator{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--primary-dark-soft);font-weight:600;margin-left:12px;text-transform:uppercase;letter-spacing:.08em}
@@ -101,7 +105,7 @@
         .promo-add-row button{padding:11px 22px;background:var(--mint-600);color:white;border:none;border-radius:10px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;align-self:end;min-height:42px}
         .promo-add-row button:hover{background:var(--mint-700)}
         .promo-card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-        .promo-card .code{font-family:'Fraunces',serif;font-weight:700;font-size:22px;letter-spacing:.03em}
+        .promo-card .code{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.03em}
         .promo-card .info{font-size:13px;color:var(--primary-dark-soft);margin-top:2px}
 
         .toast-wrap{position:fixed;top:24px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:1000;max-width:380px;pointer-events:none}
@@ -137,13 +141,96 @@
             .admin-header .user-email{display:none}
             .req-table{display:block;overflow-x:auto}
         }
+    
+        /* ===== Refresh layer (Nov 2026): visual only ===== */
+        html,body{-webkit-font-smoothing:antialiased}
+        ::selection{background:var(--brass);color:var(--primary-dark)}
+        .logo{font-weight:400!important;letter-spacing:-.02em!important}
+        .logo .dot{display:none}
+        .login-card .logo,.admin-header .logo{display:block!important;text-align:center}
+        .admin-header .logo{text-align:left}
+        .logo-dot{color:#3fae82}
+        .admin-tag{font-family:'Manrope',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);border:1px solid rgba(176,148,102,.5);padding:4px 8px;margin-left:12px;vertical-align:middle}
+
+        .login-wrap{background:var(--primary-dark) url('/assets/images/hero/hero-1.webp') center/cover no-repeat;position:relative}
+        .login-wrap::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,15,.55),rgba(20,18,15,.88))}
+        .login-card{position:relative;border-radius:2px;background:var(--card);border:none;border-top:2px solid var(--brass);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);padding:52px 44px}
+        .login-card .logo{font-size:30px}
+        .login-card h1{font-weight:300;font-size:30px;margin-top:18px}
+        .login-card .sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+        .login-card label{font-weight:600;letter-spacing:.2em;font-size:10.5px;color:var(--mint-700)}
+        .login-card input{border:none;border-bottom:1px solid #c9c0ae;border-radius:0;background:transparent;padding:12px 0;margin-bottom:26px}
+        .login-card input:focus{border-bottom-color:var(--primary-dark);background:transparent}
+        .login-card button{border-radius:2px;background:var(--primary-dark);font-family:'Manrope',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+        .login-card button:hover{background:var(--mint-700)}
+        .login-error{border-radius:2px}
+
+        .admin-wrap.visible{background:var(--paper)}
+        .admin-header{background:var(--primary-dark);color:#f2eee6;border-bottom:none;padding:18px 40px}
+        .admin-header .logo{color:#f2eee6;font-size:24px}
+        .admin-header .user{color:#b6ada0}
+        .admin-header .user-email{color:#f2eee6;font-weight:500}
+        .btn-logout{color:#f2eee6;border-color:rgba(242,238,230,.3);border-radius:2px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+        .btn-logout:hover{background:#f2eee6;color:var(--primary-dark);border-color:#f2eee6}
+
+        .admin-main{padding:44px 40px 80px}
+        .admin-tabs{gap:0;margin-bottom:40px}
+        .admin-tab{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:16px 22px;transition:color .3s,border-color .4s}
+        .admin-tab.active{border-bottom-color:var(--brass)}
+        .admin-content h2{font-weight:300;font-size:40px;margin-bottom:12px}
+        .admin-content>p{font-size:14.5px}
+        .live-indicator{font-size:10.5px;letter-spacing:.2em;margin-left:16px;font-family:'Manrope',sans-serif}
+
+        .req-table{border-radius:2px;background:var(--card)}
+        .req-table th{background:transparent;color:var(--primary-dark-soft);font-weight:600;letter-spacing:.16em;font-size:10.5px;padding:16px 14px}
+        .req-table td{font-size:13.5px;padding:16px 14px}
+        .req-table tbody tr:hover td{background:#f4f1ea}
+        .status{border-radius:2px;font-size:10px;letter-spacing:.12em;padding:4px 9px;font-weight:600}
+        .status-new{background:#f3e4c9;color:#7a5a22}
+        .status-done{background:#e4e0d8;color:#5d574e}
+        .status-cancelled{background:#f3dcd4;color:#8e3a27}
+        .btn-mini{border-radius:2px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:7px 11px}
+        .btn-mini.confirm{background:var(--mint-500)}
+        .btn-mini.done{background:var(--primary-dark)}
+        .btn-mini.del{background:#f3dcd4;color:#8e3a27}
+
+        .empty{border-radius:2px;background:var(--card);font-family:var(--serif);font-weight:300;font-size:20px}
+
+        .slot-controls{border-radius:2px;background:var(--card);padding:32px}
+        .slot-date-pick label,.promo-add-row label{font-weight:600;letter-spacing:.18em;font-size:10.5px;color:var(--mint-700)}
+        .slot-date-pick input,.promo-add-row input,.promo-add-row select{border-radius:2px;border:1px solid var(--line);background:var(--paper)}
+        .slot-date-pick input:focus,.promo-add-row input:focus,.promo-add-row select:focus{outline:none;border-color:var(--primary-dark)}
+        .slot-date-pick button,.promo-add-row button{border-radius:2px;background:var(--primary-dark);font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s}
+        .slot-date-pick button:hover,.promo-add-row button:hover{background:var(--mint-700)}
+        .slot-cell{border-radius:2px;border-width:1px;font-weight:500}
+        .slot-cell.blocked{background:#f3dcd4;border-color:#dfb5a8;color:#8e3a27}
+        .slot-legend .swatch{border-radius:2px;border-width:1px}
+        .slot-legend .sw-blocked{background:#f3dcd4;border-color:#dfb5a8}
+
+        .promo-add-row{border-radius:2px;background:var(--card);padding:24px}
+        .promo-card{border-radius:2px;background:var(--card);padding:20px 24px;transition:border-color .3s}
+        .promo-card:hover{border-color:#c9c0ae}
+        .promo-card .code{font-weight:400;letter-spacing:.08em}
+
+        .toast{border-radius:2px;background:var(--card);border-left-width:2px;box-shadow:0 20px 40px -15px rgba(20,18,15,.35)}
+        .toast.warning{border-left-color:var(--brass)}
+        .toast.info{border-left-color:var(--brass)}
+
+        @media(max-width:760px){
+            .admin-header{padding:14px 16px}
+            .admin-main{padding:24px 16px 60px}
+            .admin-content h2{font-size:28px}
+            .admin-tab{padding:14px 12px;letter-spacing:.1em}
+            .login-card{padding:40px 26px}
+            .admin-tag{display:none}
+        }
     </style>
 </head>
 <body>
 
 <div class="login-wrap" id="loginWrap">
     <div class="login-card">
-        <div class="logo"><span class="dot"></span><span>clean<span style="color:var(--mint-500)">.</span>agency</span></div>
+        <div class="logo">clean<span class="logo-dot">.</span>agency</div>
         <h1>Admin login</h1>
         <p class="sub">Restricted area · staff only</p>
         <form id="loginForm">
@@ -159,7 +246,7 @@
 
 <div class="admin-wrap" id="adminWrap">
     <header class="admin-header">
-        <div class="logo"><span class="dot"></span><span>clean<span style="color:var(--mint-500)">.</span>agency · admin</span></div>
+        <div class="logo">clean<span class="logo-dot">.</span>agency<span class="admin-tag">Admin</span></div>
         <div class="user">
             <span class="user-email" id="userEmail">—</span>
             <button class="btn-logout" onclick="doLogout()">Sign out</button>

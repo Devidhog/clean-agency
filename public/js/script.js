@@ -126,10 +126,10 @@ document.addEventListener('DOMContentLoaded', () => {
 ========================= */
 
 const CLEANING_SERVICES = [
-    { id: 'standard', emoji: '🧽' },
-    { id: 'deep-cleaning', emoji: '✨' },
-    { id: 'renovation', emoji: '🛠️' },
-    { id: 'upholstery', emoji: '🛋️' }
+    { id: 'standard', emoji: '' },
+    { id: 'deep-cleaning', emoji: '' },
+    { id: 'renovation', emoji: '' },
+    { id: 'upholstery', emoji: '' }
 ];
 
 const PROPERTY_SIZES = [
@@ -543,30 +543,14 @@ pricingContentContainer.innerHTML =
    HERO SLIDER
 ========================= */
 
-const HERO_SLIDER_IMAGES = {
+const HERO_IMAGES = [
+    'assets/images/hero/hero-1.webp',
+    'assets/images/hero/hero-2.webp',
+    'assets/images/hero/hero-3.webp',
+    'assets/images/hero/hero-4.webp'
+];
 
-en: [
-    'assets/images/en/hero-1.PNG',
-    'assets/images/en/hero-2.PNG',
-    'assets/images/en/hero-3.PNG',
-    'assets/images/en/hero-4.PNG'
-],
-
-el: [
-    'assets/images/el/hero-1.PNG',
-    'assets/images/el/hero-2.PNG',
-    'assets/images/el/hero-3.PNG',
-    'assets/images/el/hero-4.PNG'
-],
-
-ru: [
-    'assets/images/ru/hero-1.PNG',
-    'assets/images/ru/hero-2.PNG',
-    'assets/images/ru/hero-3.PNG',
-    'assets/images/ru/hero-4.PNG'
-]
-
-};
+const HERO_SLIDER_IMAGES = { en: HERO_IMAGES, el: HERO_IMAGES, ru: HERO_IMAGES };
 
 let activeHeroSlideIndex = 0;
 
@@ -606,11 +590,15 @@ document
     .querySelectorAll('.hero-dot')
     .forEach((dot, index) => {
 
-        dot.classList.toggle(
-            'active',
-            index === slideIndex
-        );
+        dot.classList.remove('active');
+        if (index === slideIndex) {
+            void dot.offsetWidth; // restart progress animation
+            dot.classList.add('active');
+        }
     });
+
+const heroCount = document.getElementById('heroCount');
+if (heroCount) heroCount.textContent = String(slideIndex + 1).padStart(2, '0');
 
 }
 
@@ -632,7 +620,7 @@ clearInterval(
 heroSliderInterval =
     setInterval(
         showNextHeroSlide,
-        3000
+        6000
     );
 
 }

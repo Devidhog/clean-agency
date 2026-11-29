@@ -2,226 +2,286 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>clean.agency — Premium Cleaning in Cyprus</title>
+    <meta name="description" content="Premium home cleaning in Larnaca, Limassol and Nicosia. Transparent pricing, live availability, pay only after the job is done." />
+    <meta name="theme-color" content="#14120f" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/images/hero/hero-1.webp">
+    <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/component.css">
 </head>
-<body>
+<body class="home">
 
-<nav class="nav"><div class="nav-inner">
-    <a href="/" class="logo"><span class="dot"></span><span>clean<span style="color:var(--mint-500)">.</span>agency</span></a>
-    <div class="nav-links">
-        <a href="#services" data-i18n="nav.services">Services</a>
-        <a href="#how" data-i18n="nav.how">How it works</a>
-        <a href="/book" data-i18n="nav.book">Book</a>
-    </div>
-    <div class="nav-actions">
-        <div class="lang-switch" id="langSwitch">
-            <button data-lang="en" class="active">EN</button>
-            <button data-lang="el">EL</button>
-            <button data-lang="ru">RU</button>
+<header class="nav" id="nav">
+    <div class="nav-inner container">
+        <a href="/" class="logo" aria-label="clean.agency">clean<span class="logo-dot">.</span>agency</a>
+
+        <nav class="nav-links" aria-label="Main">
+            <a href="#services" data-i18n="nav.services">Services</a>
+            <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+            <a href="#how" data-i18n="nav.how">How it works</a>
+            <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+            <div class="lang-switch" id="langSwitch">
+                <button data-lang="en" class="active">EN</button>
+                <button data-lang="el">EL</button>
+                <button data-lang="ru">RU</button>
+            </div>
+            <a href="/book" class="btn btn-brass btn-sm nav-cta" data-i18n="nav.bookNow">Book now</a>
+            <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span></button>
         </div>
-        <a href="/book" class="btn-primary" data-i18n="nav.bookNow">Book now</a>
-        <button class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
     </div>
-</div></nav>
+</header>
 
 <div class="mobile-menu" id="mobileMenu">
     <a href="#services" onclick="closeMenu()" data-i18n="nav.services">Services</a>
+    <a href="#pricing" onclick="closeMenu()" data-i18n="nav.pricing">Pricing</a>
     <a href="#how" onclick="closeMenu()" data-i18n="nav.how">How it works</a>
-    <a href="/book" data-i18n="nav.book">Book</a>
+    <a href="#faq" onclick="closeMenu()" data-i18n="nav.faq">FAQ</a>
+    <a href="/book" class="btn btn-brass" data-i18n="nav.bookNow">Book now</a>
 </div>
 
-<section class="hero"><div class="hero-grid">
-    <div>
-        <div class="hero-eyebrow" data-i18n="hero.eyebrow">Operating across Cyprus</div>
-        <h1><span data-i18n="hero.title1">A spotless home,</span><br/><span class="leaf" data-i18n="hero.title2">delivered today.</span></h1>
-        <p class="lead" data-i18n="hero.lead">Vetted local cleaners, transparent pricing, and a no-fuss booking flow.</p>
-        <div class="hero-ctas">
-            <a href="/book" class="btn-primary" data-i18n="hero.cta1">Book a cleaning</a>
-            <a href="#services" class="btn-ghost" data-i18n="hero.cta2">See pricing</a>
-        </div>
-    </div>
-    <div class="hero-slider" id="heroSlider">
-        <img class="hero-slide active" data-idx="0" alt="cleaning"/>
-        <img class="hero-slide" data-idx="1" alt="cleaning"/>
-        <img class="hero-slide" data-idx="2" alt="cleaning"/>
-        <img class="hero-slide" data-idx="3" alt="cleaning"/>
-        <div class="hero-dots">
-            <button class="hero-dot active" data-d="0"></button>
-            <button class="hero-dot" data-d="1"></button>
-            <button class="hero-dot" data-d="2"></button>
-            <button class="hero-dot" data-d="3"></button>
-        </div>
-    </div>
-</div></section>
-
-<section class="trust">
-
-    <div class="trust-track">
-
-        <div class="trust-row">
-
-            <span>
-                <strong>150+</strong>
-                <span data-i18n="trust.homes">homes cleaned</span>
-            </span>
-
-            <span>
-                <strong>40+</strong>
-                <span data-i18n="trust.cleaners">happy clients</span>
-            </span>
-
-            <span>
-                <strong>100%</strong>
-                <span data-i18n="trust.guarantee">satisfaction guarantee</span>
-            </span>
-
-            <span>
-                <img src="assets/icons/sparkle.webp" alt="" class="trust-icon">
-                <span data-i18n="trust.premium">premium products</span>
-            </span>
-
-            <span>
-                <img src="assets/icons/shield.webp" alt="" class="trust-icon">
-                <span data-i18n="trust.responsibility">full responsibility</span>
-            </span>
-
-            <span>
-                <img src="assets/icons/clock.webp" alt="" class="trust-icon">
-                <span data-i18n="trust.ontime">always on time</span>
-            </span>
-
-        </div>
-
-        <div class="trust-row" aria-hidden="true">
-
-            <span>
-                <strong>150+</strong>
-                <span data-i18n="trust.homes">homes cleaned</span>
-            </span>
-
-            <span>
-                <strong>40+</strong>
-                <span data-i18n="trust.cleaners">happy clients</span>
-            </span>
-
-            <span>
-                <strong>100%</strong>
-                <span data-i18n="trust.guarantee">satisfaction guarantee</span>
-            </span>
-
-            <span>
-                <img src="assets/icons/sparkle.webp" alt="" class="trust-icon">
-                <span data-i18n="trust.premium">premium products</span>
-            </span>
-
-            <span>
-                <img src="assets/icons/shield.webp" alt="" class="trust-icon">
-                <span data-i18n="trust.responsibility">full responsibility</span>
-            </span>
-
-            <span>
-                <img src="assets/icons/clock.webp" alt="" class="trust-icon">
-                <span data-i18n="trust.ontime">always on time</span>
-            </span>
-
-        </div>
-
-    </div>
-
-    <div class="trust-cities">
-        <div class="trust-cities-list">
-            <strong>Larnaca</strong> ·
-            <strong>Limassol</strong> ·
-            <strong>Nicosia</strong>
-        </div>
-
-        <div class="trust-cities-note" data-i18n="cities.note">
-            Other areas of Cyprus — by arrangement
-        </div>
-    </div>
-
-</section>
-
-<section class="services" id="services">
-    <div class="section-head">
-        <span class="section-eyebrow" data-i18n="services.eyebrow">Pricing</span>
-        <h2 data-i18n="services.title">Transparent pricing, no surprises.</h2>
-        <p data-i18n="services.subtitle">Pick your service. See the price. Book in 60 seconds.</p>
-    </div>
-    <div class="pricing-tabs" id="pricingTabs"></div>
-    <div id="pricingContent"></div>
-    <div class="book-all-cta">
-        <a href="/book" class="btn-primary" data-i18n="services.bookCta">Book a cleaning →</a>
-    </div>
-</section>
-
-<section class="how" id="how">
-    <div class="how-inner">
-        <div class="section-head">
-            <span class="section-eyebrow" data-i18n="how.eyebrow">How it works</span>
-            <h2 data-i18n="how.title">Booked in 60 seconds.</h2>
-        </div>
-        <div class="steps">
-            <div class="step"><div class="step-num">01</div><h4 data-i18n="how.s1Title">Pick a service</h4><p data-i18n="how.s1Text">Tell us what you need.</p></div>
-            <div class="step"><div class="step-num">02</div><h4 data-i18n="how.s2Title">Enter your address</h4><p data-i18n="how.s2Text">Type address and paste a Google Maps link.</p></div>
-            <div class="step"><div class="step-num">03</div><h4 data-i18n="how.s3Title">Choose a slot</h4><p data-i18n="how.s3Text">Live availability.</p></div>
-            <div class="step"><div class="step-num">04</div><h4 data-i18n="how.s4Title">We clean. You relax.</h4><p data-i18n="how.s4Text">Pay only after the job is done.</p></div>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <div class="foot-inner">
-
-        <div>
-            <div class="logo" style="color:var(--paper)">
-                <span class="dot"></span>
-                <span>
-                    clean<span style="color:var(--mint-400)">.</span>agency
-                </span>
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-media hero-slider" id="heroSlider">
+        <img class="hero-slide active" data-idx="0" alt="clean.agency cleaner arranging cushions in a living room" fetchpriority="high"/>
+        <img class="hero-slide" data-idx="1" alt="Wiping a marble kitchen counter with professional products" loading="lazy"/>
+        <img class="hero-slide" data-idx="2" alt="Making a bed in a premium bedroom" loading="lazy"/>
+        <img class="hero-slide" data-idx="3" alt="Spotless designer bathroom" loading="lazy"/>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-meta">
+            <span class="hero-count"><b id="heroCount">01</b> / 04</span>
+            <div class="hero-dots">
+                <button class="hero-dot active" data-d="0" aria-label="Slide 1"></button>
+                <button class="hero-dot" data-d="1" aria-label="Slide 2"></button>
+                <button class="hero-dot" data-d="2" aria-label="Slide 3"></button>
+                <button class="hero-dot" data-d="3" aria-label="Slide 4"></button>
             </div>
+        </div>
+    </div>
 
-            <p style="color:rgba(248,249,245,.6);font-size:14px;margin-top:14px;max-width:280px"
-                data-i18n="footer.tagline">Premium cleaning across Cyprus.
-            </p>
+    <div class="hero-copy">
+        <p class="eyebrow hero-in" style="--d:.1s" data-i18n="footer.address">Larnaca · Limassol · Nicosia</p>
+        <h1 class="display hero-in" style="--d:.25s">
+            <span data-i18n="hero.title1">A spotless home,</span>
+            <em data-i18n="hero.title2">delivered today.</em>
+        </h1>
+        <p class="hero-lead hero-in" style="--d:.45s" data-i18n="hero.lead">Vetted local cleaners, transparent pricing, and a no-fuss booking flow.</p>
+        <div class="hero-ctas hero-in" style="--d:.6s">
+            <a href="/book" class="btn btn-brass" data-i18n="hero.cta1">Book a cleaning</a>
+            <a href="#pricing" class="btn btn-line-light" data-i18n="hero.cta2">See pricing</a>
+        </div>
+        <ul class="hero-facts hero-in" style="--d:.75s">
+            <li><b>150+</b><span data-i18n="trust.homes">homes cleaned</span></li>
+            <li><b>40+</b><span data-i18n="trust.cleaners">happy clients</span></li>
+            <li><b>100%</b><span data-i18n="trust.guarantee">satisfaction guarantee</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- TRUST MARQUEE -->
+<section class="trust" aria-label="Highlights">
+    <div class="trust-track">
+        <div class="trust-row">
+            <span data-i18n="trust.premium">premium products</span><i>✦</i>
+            <span data-i18n="trust.responsibility">full responsibility</span><i>✦</i>
+            <span data-i18n="trust.ontime">always on time</span><i>✦</i>
+            <span data-i18n="how.s4Text">Pay only after the job is done.</span><i>✦</i>
+            <span data-i18n="cities.note">Other areas of Cyprus — by arrangement</span><i>✦</i>
+        </div>
+        <div class="trust-row" aria-hidden="true">
+            <span data-i18n="trust.premium">premium products</span><i>✦</i>
+            <span data-i18n="trust.responsibility">full responsibility</span><i>✦</i>
+            <span data-i18n="trust.ontime">always on time</span><i>✦</i>
+            <span data-i18n="how.s4Text">Pay only after the job is done.</span><i>✦</i>
+            <span data-i18n="cities.note">Other areas of Cyprus — by arrangement</span><i>✦</i>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="eyebrow" data-i18n="svc.eyebrow">Services</p>
+            <h2 class="display-sm" data-i18n="svc.title">Four ways to a flawless home.</h2>
         </div>
 
+        <div class="svc-grid">
+            <a class="svc-card reveal" href="/book?service=standard" style="--d:0s">
+                <span class="svc-num">01</span>
+                <h3 data-i18n="service.standard.n">Standard cleaning</h3>
+                <p data-i18n="svc.standard.d">Regular care for kitchens, bathrooms, bedrooms and living spaces.</p>
+                <div class="svc-foot"><span><small data-i18n="price.from">from</small> €40</span><span class="arrow">→</span></div>
+            </a>
+            <a class="svc-card reveal" href="/book?service=deep-cleaning" style="--d:.08s">
+                <span class="svc-num">02</span>
+                <h3 data-i18n="service.deep-cleaning.n">Deep cleaning</h3>
+                <p data-i18n="svc.deep.d">A top-to-bottom clean of every surface, corner and fixture.</p>
+                <div class="svc-foot"><span><small data-i18n="price.from">from</small> €100</span><span class="arrow">→</span></div>
+            </a>
+            <a class="svc-card reveal" href="/book?service=renovation" style="--d:.16s">
+                <span class="svc-num">03</span>
+                <h3 data-i18n="service.renovation.n">After renovation</h3>
+                <p data-i18n="svc.renovation.d">Dust, residue and debris removed after building or renovation works.</p>
+                <div class="svc-foot"><span><small data-i18n="price.from">from</small> €160</span><span class="arrow">→</span></div>
+            </a>
+            <a class="svc-card reveal" href="/book?service=upholstery" style="--d:.24s">
+                <span class="svc-num">04</span>
+                <h3 data-i18n="service.upholstery.n">Upholstery cleaning</h3>
+                <p data-i18n="svc.upholstery.d">Professional cleaning for sofas, mattresses, armchairs and chairs.</p>
+                <div class="svc-foot"><span><small data-i18n="price.from">from</small> €10</span><span class="arrow">→</span></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- WHY -->
+<section class="section why">
+    <div class="container why-grid">
+        <figure class="why-media reveal">
+            <img src="assets/images/hero/hero-2.webp" alt="Professional-grade cleaning products on marble" loading="lazy"/>
+        </figure>
+        <div class="why-copy">
+            <p class="eyebrow reveal" data-i18n="why.eyebrow">Why clean.agency</p>
+            <h2 class="display-sm reveal" data-i18n="why.title">Cleanliness as a premium standard.</h2>
+            <div class="why-list">
+                <div class="why-item reveal">
+                    <img src="assets/icons/sparkle.webp" alt="" class="why-icon">
+                    <div><h4 data-i18n="why.p1.t">Professional products</h4><p data-i18n="why.p1.d">We use professional-grade products and equipment for a premium clean.</p></div>
+                </div>
+                <div class="why-item reveal">
+                    <img src="assets/icons/shield.webp" alt="" class="why-icon">
+                    <div><h4 data-i18n="why.p2.t">Individual approach</h4><p data-i18n="why.p2.d">We consider your needs and the specifics of your interior.</p></div>
+                </div>
+                <div class="why-item reveal">
+                    <img src="assets/icons/clock.webp" alt="" class="why-icon">
+                    <div><h4 data-i18n="why.p3.t">Always on time</h4><p data-i18n="success.next2">Our cleaners arrive on time with all the equipment</p></div>
+                </div>
+                <div class="why-item reveal">
+                    <span class="why-icon why-euro">€</span>
+                    <div><h4 data-i18n="why.p4.t">Pay after</h4><p data-i18n="success.next3">Payment only after the job is done and you're happy</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing" id="pricing">
+    <div class="container narrow">
+        <div class="section-head center reveal">
+            <p class="eyebrow" data-i18n="services.eyebrow">Pricing</p>
+            <h2 class="display-sm" data-i18n="services.title">Transparent pricing, no surprises.</h2>
+            <p class="section-sub" data-i18n="services.subtitle">Pick your service. See the price. Book in 60 seconds.</p>
+        </div>
+        <div class="pricing-tabs reveal" id="pricingTabs"></div>
+        <div id="pricingContent" class="reveal"></div>
+        <div class="book-all-cta">
+            <a href="/book" class="btn btn-ink" data-i18n="services.bookCta">Book a cleaning →</a>
+        </div>
+    </div>
+</section>
+
+<!-- HOW -->
+<section class="section how" id="how">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
+            <h2 class="display-sm" data-i18n="how.title">Booked in 60 seconds.</h2>
+        </div>
+        <ol class="steps">
+            <li class="step reveal" style="--d:0s"><span class="step-num">01</span><h4 data-i18n="how.s1Title">Pick a service</h4><p data-i18n="how.s1Text">Tell us what you need.</p></li>
+            <li class="step reveal" style="--d:.08s"><span class="step-num">02</span><h4 data-i18n="how.s2Title">Enter your address</h4><p data-i18n="how.s2Text">Type your address and paste a Google Maps link.</p></li>
+            <li class="step reveal" style="--d:.16s"><span class="step-num">03</span><h4 data-i18n="how.s3Title">Choose a slot</h4><p data-i18n="how.s3Text">Live availability.</p></li>
+            <li class="step reveal" style="--d:.24s"><span class="step-num">04</span><h4 data-i18n="how.s4Title">We clean. You relax.</h4><p data-i18n="how.s4Text">Pay only after the job is done.</p></li>
+        </ol>
+    </div>
+</section>
+
+<!-- AREAS -->
+<section class="section areas">
+    <div class="container areas-grid">
+        <div class="reveal">
+            <p class="eyebrow" data-i18n="areas.eyebrow">Where we work</p>
+            <h2 class="display-sm" data-i18n="areas.title">Across Cyprus.</h2>
+            <p class="section-sub" data-i18n="cities.note">Other areas of Cyprus — by arrangement</p>
+        </div>
+        <ul class="city-list">
+            <li class="reveal" style="--d:0s"><span class="city-n">01</span><span data-i18n="city.larnaca">Larnaca</span></li>
+            <li class="reveal" style="--d:.08s"><span class="city-n">02</span><span data-i18n="city.limassol">Limassol</span></li>
+            <li class="reveal" style="--d:.16s"><span class="city-n">03</span><span data-i18n="city.nicosia">Nicosia</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+    <div class="container narrow">
+        <div class="section-head center reveal">
+            <p class="eyebrow" data-i18n="faq.eyebrow">Questions</p>
+            <h2 class="display-sm" data-i18n="faq.title">Good to know.</h2>
+        </div>
+        <div class="faq-list reveal">
+            <details><summary data-i18n="faq.q1">When do I pay?</summary><p data-i18n="faq.a1">Only after the job is done and you're happy with the result.</p></details>
+            <details><summary data-i18n="faq.q2">Do I need to provide cleaning supplies?</summary><p data-i18n="faq.a2">No. Our cleaners arrive on time with all the equipment and professional-grade products.</p></details>
+            <details><summary data-i18n="faq.q3">How is my booking confirmed?</summary><p data-i18n="faq.a3">After you send a request, we call you within 30 minutes to confirm the details.</p></details>
+            <details><summary data-i18n="faq.q4">Are windows included?</summary><p data-i18n="faq.a4">Windows and balcony doors are not included in the base price and are added per item — see the pricing table.</p></details>
+            <details><summary data-i18n="faq.q5">Which areas do you cover?</summary><p data-i18n="faq.a5">Larnaca, Limassol and Nicosia. Other areas of Cyprus — by arrangement.</p></details>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+    <img src="assets/images/hero/hero-3.webp" alt="" class="cta-bg" loading="lazy"/>
+    <div class="container cta-inner reveal">
+        <p class="eyebrow" data-i18n="cta.eyebrow">clean.agency</p>
+        <h2 class="display-sm" data-i18n="cta.title">Ready for a spotless home?</h2>
+        <p class="cta-text" data-i18n="cta.text">Book in 60 seconds. We'll confirm by phone within 30 minutes.</p>
+        <a href="/book" class="btn btn-brass" data-i18n="hero.cta1">Book a cleaning</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container foot-inner">
+        <div class="foot-brand">
+            <a href="/" class="logo">clean<span class="logo-dot">.</span>agency</a>
+            <p data-i18n="footer.tagline">Premium cleaning across Cyprus.</p>
+        </div>
         <div>
             <h5 data-i18n="footer.servicesTitle">Services</h5>
-
-            <a href="/book?service=standard" data-i18n="service.standard.n">Standard Cleaning</a>
-            <a href="/book?service=deep-cleaning" data-i18n="service.deep-cleaning.n">Deep Cleaning</a>
-            <a href="/book?service=renovation" data-i18n="service.renovation.n">Renovation Cleaning</a>
-            <a href="/book?service=upholstery" data-i18n="service.upholstery.n">Upholstery Cleaning</a>
+            <a href="/book?service=standard" data-i18n="service.standard.n">Standard cleaning</a>
+            <a href="/book?service=deep-cleaning" data-i18n="service.deep-cleaning.n">Deep cleaning</a>
+            <a href="/book?service=renovation" data-i18n="service.renovation.n">After renovation</a>
+            <a href="/book?service=upholstery" data-i18n="service.upholstery.n">Upholstery cleaning</a>
         </div>
-
         <div>
             <h5 data-i18n="footer.companyTitle">Company</h5>
-            <a href="#" data-i18n="footer.about">About</a>
-            <a href="#" data-i18n="footer.careers">Careers</a>
-            <a href="#" data-i18n="footer.contact">Contact</a>
+            <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+            <a href="#how" data-i18n="nav.how">How it works</a>
+            <a href="#faq" data-i18n="nav.faq">FAQ</a>
+            <a href="/book" data-i18n="nav.bookNow">Book now</a>
         </div>
-
         <div>
             <h5 data-i18n="footer.contactTitle">Get in touch</h5>
             <a href="tel:+35799000000">+357 99 000 000</a>
             <a href="mailto:hello@clean.agency">hello@clean.agency</a>
-            <a href="#" data-i18n="footer.address">Larnaca, Limassol, Nicosia</a>
+            <span data-i18n="footer.address">Larnaca, Limassol, Nicosia</span>
         </div>
     </div>
-
-    <div class="foot-bottom">
+    <div class="container foot-bottom">
         <span>© 2026 clean.agency</span>
         <span data-i18n="footer.rights">All rights reserved.</span>
     </div>
 </footer>
 
 <script type="module" src="js/script.js"></script>
+<script src="js/ui.js" defer></script>
 </body>
 </html>

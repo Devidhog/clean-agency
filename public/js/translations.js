@@ -522,3 +522,135 @@ export const I18N = {
         'price.each':'шт.'
     }
 };
+/* ===== Redesign (Nov 2026): keys for the new landing sections ===== */
+Object.assign(I18N.en, {
+    'nav.pricing':'Pricing',
+    'nav.faq':'FAQ',
+
+    'svc.eyebrow':'Services',
+    'svc.title':'Four ways to a flawless home.',
+    'svc.standard.d':'Regular care for kitchens, bathrooms, bedrooms and living spaces.',
+    'svc.deep.d':'A top-to-bottom clean of every surface, corner and fixture.',
+    'svc.renovation.d':'Dust, residue and debris removed after building or renovation works.',
+    'svc.upholstery.d':'Professional cleaning for sofas, mattresses, armchairs and chairs.',
+
+    'why.eyebrow':'Why clean.agency',
+    'why.title':'Cleanliness as a premium standard.',
+    'why.p1.t':'Professional products',
+    'why.p1.d':'We use professional-grade products and equipment for a premium clean.',
+    'why.p2.t':'Individual approach',
+    'why.p2.d':'We consider your needs and the specifics of your interior.',
+    'why.p3.t':'Always on time',
+    'why.p4.t':'Pay after',
+
+    'areas.eyebrow':'Where we work',
+    'areas.title':'Across Cyprus.',
+    'city.larnaca':'Larnaca',
+    'city.limassol':'Limassol',
+    'city.nicosia':'Nicosia',
+
+    'faq.eyebrow':'Questions',
+    'faq.title':'Good to know.',
+    'faq.q1':'When do I pay?',
+    'faq.a1':"Only after the job is done and you're happy with the result.",
+    'faq.q2':'Do I need to provide cleaning supplies?',
+    'faq.a2':'No. Our cleaners arrive on time with all the equipment and professional-grade products.',
+    'faq.q3':'How is my booking confirmed?',
+    'faq.a3':'After you send a request, we call you within 30 minutes to confirm the details.',
+    'faq.q4':'Are windows included?',
+    'faq.a4':'Windows and balcony doors are not included in the base price and are added per item — see the pricing table.',
+    'faq.q5':'Which areas do you cover?',
+    'faq.a5':'Larnaca, Limassol and Nicosia. Other areas of Cyprus — by arrangement.',
+
+    'cta.eyebrow':'clean.agency',
+    'cta.title':'Ready for a spotless home?',
+    'cta.text':"Book in 60 seconds. We'll confirm by phone within 30 minutes."
+});
+
+Object.assign(I18N.el, {
+    'nav.pricing':'Τιμές',
+    'nav.faq':'Ερωτήσεις',
+
+    'svc.eyebrow':'Υπηρεσίες',
+    'svc.title':'Τέσσερις τρόποι για ένα άψογο σπίτι.',
+    'svc.standard.d':'Τακτική φροντίδα για κουζίνες, μπάνια, υπνοδωμάτια και καθιστικά.',
+    'svc.deep.d':'Καθαρισμός από πάνω ως κάτω — κάθε επιφάνεια, γωνία και εξάρτημα.',
+    'svc.renovation.d':'Απομάκρυνση σκόνης, υπολειμμάτων και μπάζων μετά από οικοδομικές εργασίες ή ανακαίνιση.',
+    'svc.upholstery.d':'Επαγγελματικός καθαρισμός για καναπέδες, στρώματα, πολυθρόνες και καρέκλες.',
+
+    'why.eyebrow':'Γιατί clean.agency',
+    'why.title':'Η καθαριότητα ως premium πρότυπο.',
+    'why.p1.t':'Επαγγελματικά προϊόντα',
+    'why.p1.d':'Χρησιμοποιούμε επαγγελματικά προϊόντα και εξοπλισμό για premium καθαρισμό.',
+    'why.p2.t':'Εξατομικευμένη προσέγγιση',
+    'why.p2.d':'Λαμβάνουμε υπόψη τις ανάγκες σας και τις ιδιαιτερότητες του χώρου σας.',
+    'why.p3.t':'Πάντα στην ώρα μας',
+    'why.p4.t':'Πληρωμή μετά',
+
+    'areas.eyebrow':'Πού δραστηριοποιούμαστε',
+    'areas.title':'Σε όλη την Κύπρο.',
+    'city.larnaca':'Λάρνακα',
+    'city.limassol':'Λεμεσός',
+    'city.nicosia':'Λευκωσία',
+
+    'faq.eyebrow':'Ερωτήσεις',
+    'faq.title':'Καλό να ξέρετε.',
+    'faq.q1':'Πότε πληρώνω;',
+    'faq.a1':'Μόνο αφού ολοκληρωθεί η δουλειά και είστε ικανοποιημένοι με το αποτέλεσμα.',
+    'faq.q2':'Χρειάζεται να παρέχω υλικά καθαρισμού;',
+    'faq.a2':'Όχι. Οι καθαριστές μας έρχονται στην ώρα τους με όλο τον εξοπλισμό και επαγγελματικά προϊόντα.',
+    'faq.q3':'Πώς επιβεβαιώνεται η κράτησή μου;',
+    'faq.a3':'Μετά την αποστολή του αιτήματος, σας καλούμε μέσα σε 30 λεπτά για να επιβεβαιώσουμε τις λεπτομέρειες.',
+    'faq.q4':'Περιλαμβάνονται τα παράθυρα;',
+    'faq.a4':'Τα παράθυρα και οι μπαλκονόπορτες δεν περιλαμβάνονται στη βασική τιμή και χρεώνονται ανά τεμάχιο — δείτε τον τιμοκατάλογο.',
+    'faq.q5':'Ποιες περιοχές καλύπτετε;',
+    'faq.a5':'Λάρνακα, Λεμεσό και Λευκωσία. Άλλες περιοχές της Κύπρου — κατόπιν συνεννόησης.',
+
+    'cta.eyebrow':'clean.agency',
+    'cta.title':'Έτοιμοι για ένα πεντακάθαρο σπίτι;',
+    'cta.text':'Κλείστε σε 60 δευτερόλεπτα. Θα επιβεβαιώσουμε τηλεφωνικά μέσα σε 30 λεπτά.'
+});
+
+Object.assign(I18N.ru, {
+    'nav.pricing':'Цены',
+    'nav.faq':'Вопросы',
+
+    'svc.eyebrow':'Услуги',
+    'svc.title':'Четыре пути к идеальной чистоте.',
+    'svc.standard.d':'Регулярный уход за кухней, ванной, спальнями и гостиной.',
+    'svc.deep.d':'Уборка сверху донизу — каждая поверхность, угол и деталь.',
+    'svc.renovation.d':'Удаляем пыль, следы и строительный мусор после ремонта.',
+    'svc.upholstery.d':'Профессиональная чистка диванов, матрасов, кресел и стульев.',
+
+    'why.eyebrow':'Почему clean.agency',
+    'why.title':'Чистота как премиальный стандарт.',
+    'why.p1.t':'Профессиональные средства',
+    'why.p1.d':'Используем профессиональные средства и оборудование для премиальной уборки.',
+    'why.p2.t':'Индивидуальный подход',
+    'why.p2.d':'Учитываем ваши пожелания и особенности интерьера.',
+    'why.p3.t':'Всегда вовремя',
+    'why.p4.t':'Оплата после',
+
+    'areas.eyebrow':'Где мы работаем',
+    'areas.title':'По всему Кипру.',
+    'city.larnaca':'Ларнака',
+    'city.limassol':'Лимассол',
+    'city.nicosia':'Никосия',
+
+    'faq.eyebrow':'Вопросы',
+    'faq.title':'Полезно знать.',
+    'faq.q1':'Когда я плачу?',
+    'faq.a1':'Только после того, как работа выполнена и вам нравится результат.',
+    'faq.q2':'Нужно ли мне предоставлять средства для уборки?',
+    'faq.a2':'Нет. Клинеры приезжают вовремя со всем оборудованием и профессиональными средствами.',
+    'faq.q3':'Как подтверждается заказ?',
+    'faq.a3':'После отправки заявки мы звоним в течение 30 минут, чтобы подтвердить детали.',
+    'faq.q4':'Мойка окон входит в стоимость?',
+    'faq.a4':'Окна и балконные двери не входят в базовую цену и считаются поштучно — смотрите таблицу цен.',
+    'faq.q5':'В каких районах вы работаете?',
+    'faq.a5':'Ларнака, Лимассол и Никосия. Другие районы Кипра — по договорённости.',
+
+    'cta.eyebrow':'clean.agency',
+    'cta.title':'Готовы к идеальной чистоте?',
+    'cta.text':'Заявка за 60 секунд. Подтвердим по телефону в течение 30 минут.'
+});

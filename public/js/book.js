@@ -1,8 +1,8 @@
 const CLEANING_SERVICES = [
-    { id: 'standard', emoji: '🧽' },
-    { id: 'deep-cleaning', emoji: '✨' },
-    { id: 'renovation', emoji: '🛠️' },
-    { id: 'upholstery', emoji: '🛋️' }
+    { id: 'standard', emoji: '' },
+    { id: 'deep-cleaning', emoji: '' },
+    { id: 'renovation', emoji: '' },
+    { id: 'upholstery', emoji: '' }
 ];
 
 const PROPERTY_SIZES = [

@@ -267,6 +267,14 @@ pricingTabsContainer
                     button.dataset.service;
 
                 renderPricingPage();
+
+                const activeTab = pricingTabsContainer.querySelector('.pricing-tab.active');
+                if (activeTab) {
+                    pricingTabsContainer.scrollTo({
+                        left: activeTab.offsetLeft - 20,
+                        behavior: 'smooth'
+                    });
+                }
             }
         );
     });
